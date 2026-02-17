@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobDone • Formwork Logistics Console</title>
+  <meta name="description" content="JobDone logistics console for tracking formwork stock, costs, and live site demand across Dublin." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 240 80" aria-hidden="true">
+        <rect x="5" y="15" width="60" height="50" rx="10" class="logo-block" />
+        <path d="M25 25 L45 25 L45 55" class="logo-line" />
+        <path d="M25 55 L45 55" class="logo-line" />
+        <text x="90" y="50">JobDone Formwork</text>
+      </svg>
+    </div>
+    <div class="header-info">
+      <div>
+        <h1>JobDone Logistics Console</h1>
+        <p>Live control of formwork stock, hire costs, and movements between yard + Dublin sites.</p>
+      </div>
+      <div class="timestamp">
+        <span>Last sync</span>
+        <strong id="last-sync">—</strong>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid cards" id="overview"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Active Projects</h2>
+          <p>Sites currently drawing from formwork stock.</p>
+        </div>
+        <button class="ghost" id="refreshSites">Refresh demand</button>
+      </div>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Inventory Snapshot</h2>
+          <p>Owned + hired materials across yard, sites, and in transit.</p>
+        </div>
+        <select id="categoryFilter">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+      <div class="table-wrapper">
+        <table id="inventoryTable">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Supplier</th>
+              <th>Unit cost</th>
+              <th>Yard</th>
+              <th>Docklands</th>
+              <th>Green Line</th>
+              <th>Harbour Tanks</th>
+              <th>In Transit</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel two-col">
+      <div>
+        <div class="panel-head">
+          <div>
+            <h2>Transfers + Deliveries</h2>
+            <p>Loads currently moving or waiting to dispatch.</p>
+          </div>
+        </div>
+        <ul class="timeline" id="transitList"></ul>
+      </div>
+      <div>
+        <div class="panel-head">
+          <div>
+            <h2>Cost Ledger</h2>
+            <p>Recent hire + purchase events.</p>
+          </div>
+        </div>
+        <ul class="ledger" id="ledgerList"></ul>
+      </div>
+    </section>
+
+    <section class="panel two-col stack">
+      <form id="transferForm">
+        <h2>Create Transfer / Allocation</h2>
+        <p>Update stock when dispatching from the yard or between sites.</p>
+        <label>
+          Item
+          <select name="item" required id="transferItem"></select>
+        </label>
+        <label>
+          From
+          <select name="from" required>
+            <option value="yard">Main Yard</option>
+            <option value="docklands">Docklands Tower</option>
+            <option value="greenline">Green Line Depot</option>
+            <option value="harbour">Harbour Tanks</option>
+          </select>
+        </label>
+        <label>
+          To
+          <select name="to" required>
+            <option value="docklands">Docklands Tower</option>
+            <option value="greenline">Green Line Depot</option>
+            <option value="harbour">Harbour Tanks</option>
+            <option value="yard">Main Yard</option>
+          </select>
+        </label>
+        <label>
+          Quantity
+          <input type="number" name="qty" min="1" required />
+        </label>
+        <button type="submit">Log transfer</button>
+        <p class="form-note" id="transferMsg"></p>
+      </form>
+
+      <form id="ledgerForm">
+        <h2>Log Cost Event</h2>
+        <p>Capture purchases, hires, maintenance, etc.</p>
+        <label>
+          Type
+          <select name="type" required>
+            <option value="Purchase">Purchase</option>
+            <option value="Hire">Hire</option>
+            <option value="Maintenance">Maintenance</option>
+            <option value="Transport">Transport</option>
+          </select>
+        </label>
+        <label>
+          Vendor / Ref
+          <input type="text" name="vendor" placeholder="Doka Hire PO-2193" required />
+        </label>
+        <label>
+          Description
+          <input type="text" name="description" placeholder="Maximo column set 2" required />
+        </label>
+        <label>
+          Site / Allocation
+          <select name="site">
+            <option value="Yard">Yard</option>
+            <option value="Docklands Tower">Docklands Tower</option>
+            <option value="Green Line Depot">Green Line Depot</option>
+            <option value="Harbour Tanks">Harbour Tanks</option>
+          </select>
+        </label>
+        <label>
+          Amount (€)
+          <input type="number" name="amount" min="0" step="0.01" required />
+        </label>
+        <button type="submit">Add to ledger</button>
+        <p class="form-note" id="ledgerMsg"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>JobDone Construction • Dublin Formwork Division • Simulation build</p>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
